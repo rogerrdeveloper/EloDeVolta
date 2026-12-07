@@ -1,0 +1,10 @@
+{
+  "name": "elo-de-volta",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Central de achados e perdidos do campus",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node --env-file=.env server/index.js", "verificar": "node --env-file=.env server/verificar.js" },
+  "dependencies": { "mysql2": "^3.14.0" }
+}

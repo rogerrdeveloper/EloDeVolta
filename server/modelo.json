@@ -1,0 +1,188 @@
+{
+  "colunas": {
+    "usuario": [
+      "idUsuario|int unsigned|NO|auto_increment",
+      "nome|varchar(150)|NO|",
+      "email|varchar(255)|YES|",
+      "matricula|varchar(30)|YES|",
+      "login|varchar(150)|NO|",
+      "senhaHash|varchar(255)|NO|",
+      "perfil|varchar(30)|NO|"
+    ],
+    "aluno": [
+      "idUsuario|int unsigned|NO|",
+      "turma|varchar(150)|YES|",
+      "telefone|varchar(30)|YES|",
+      "turno|varchar(30)|YES|"
+    ],
+    "atendente": [
+      "idUsuario|int unsigned|NO|",
+      "setor|varchar(150)|YES|"
+    ],
+    "restituidor": [
+      "idRestituidor|int unsigned|NO|auto_increment",
+      "nome|varchar(150)|NO|",
+      "tipo|varchar(150)|NO|",
+      "matriculaOuDocumento|varchar(150)|YES|",
+      "contato|varchar(150)|YES|"
+    ],
+    "categoria": [
+      "idCategoria|int unsigned|NO|auto_increment",
+      "nome|varchar(150)|NO|",
+      "descricao|text|YES|"
+    ],
+    "local": [
+      "idLocal|int unsigned|NO|auto_increment",
+      "nome|varchar(150)|NO|",
+      "bloco|varchar(150)|YES|",
+      "descricao|text|YES|"
+    ],
+    "locArmazenamento": [
+      "idLocalArmazenamento|int unsigned|NO|auto_increment",
+      "identificacao|varchar(150)|NO|",
+      "descricao|text|YES|"
+    ],
+    "objeto": [
+      "idObjeto|int unsigned|NO|auto_increment",
+      "descricao|text|NO|",
+      "marca|varchar(150)|YES|",
+      "modelo|varchar(150)|YES|",
+      "cor|varchar(150)|YES|",
+      "caracteristicasEspecificas|text|YES|",
+      "dataAchado|datetime|NO|",
+      "dataRecebimento|datetime|NO|",
+      "status|varchar(30)|NO|",
+      "idCategoria|int unsigned|NO|",
+      "idLocalAchado|int unsigned|NO|",
+      "idLocalArmazenamento|int unsigned|NO|",
+      "idRestituidor|int unsigned|NO|"
+    ],
+    "movimentacao": [
+      "idMovimentacao|int unsigned|NO|auto_increment",
+      "dataHora|datetime|NO|",
+      "tipo|varchar(150)|NO|",
+      "descricao|text|NO|",
+      "statusAnterior|varchar(30)|YES|",
+      "statusNovo|varchar(30)|NO|",
+      "idObjeto|int unsigned|NO|"
+    ],
+    "relatorio": [
+      "idRelatorio|int unsigned|NO|auto_increment",
+      "dataGeracao|datetime|NO|",
+      "periodoInicio|datetime|YES|",
+      "periodoFim|datetime|YES|",
+      "idAtendente|int unsigned|NO|"
+    ],
+    "relatorio_movimentacao": [
+      "idRelatorio|int unsigned|NO|",
+      "idMovimentacao|int unsigned|NO|"
+    ],
+    "relatorio_filtro": [
+      "idFiltro|int unsigned|NO|auto_increment",
+      "idRelatorio|int unsigned|NO|",
+      "campo|varchar(100)|NO|",
+      "valor|varchar(255)|NO|"
+    ],
+    "consulta": [
+      "idConsulta|int unsigned|NO|auto_increment",
+      "idAluno|int unsigned|NO|",
+      "idObjeto|int unsigned|NO|",
+      "dataHoraConsulta|datetime|NO|",
+      "statusConsulta|varchar(30)|NO|"
+    ],
+    "consulta_filtro": [
+      "idFiltro|int unsigned|NO|auto_increment",
+      "idConsulta|int unsigned|NO|",
+      "campo|varchar(100)|NO|",
+      "valor|varchar(255)|NO|"
+    ],
+    "devolucao": [
+      "idDevolucao|int unsigned|NO|auto_increment",
+      "dataDevolucao|datetime|NO|",
+      "observacoes|text|YES|",
+      "idAtendente|int unsigned|NO|"
+    ],
+    "confirmacao": [
+      "idConfirmacao|int unsigned|NO|auto_increment",
+      "dataConfirmacao|datetime|NO|",
+      "informacoesApresentadas|text|NO|",
+      "evidencias|text|YES|",
+      "resultado|varchar(30)|NO|",
+      "observacoes|text|YES|",
+      "idObjeto|int unsigned|NO|",
+      "idAluno|int unsigned|NO|",
+      "idDevolucao|int unsigned|YES|"
+    ]
+  },
+  "fks": [
+    "fk_aluno_usuario|aluno|idUsuario|usuario|idUsuario",
+    "fk_atendente_usuario|atendente|idUsuario|usuario|idUsuario",
+    "fk_objeto_categoria|objeto|idCategoria|categoria|idCategoria",
+    "fk_objeto_local|objeto|idLocalAchado|local|idLocal",
+    "fk_objeto_armazenamento|objeto|idLocalArmazenamento|locarmazenamento|idLocalArmazenamento",
+    "fk_objeto_restituidor|objeto|idRestituidor|restituidor|idRestituidor",
+    "fk_movimentacao_objeto|movimentacao|idObjeto|objeto|idObjeto",
+    "fk_relatorio_atendente|relatorio|idAtendente|atendente|idUsuario",
+    "fk_rm_relatorio|relatorio_movimentacao|idRelatorio|relatorio|idRelatorio",
+    "fk_rm_movimentacao|relatorio_movimentacao|idMovimentacao|movimentacao|idMovimentacao",
+    "fk_relatorio_filtro_relatorio|relatorio_filtro|idRelatorio|relatorio|idRelatorio",
+    "fk_consulta_aluno|consulta|idAluno|aluno|idUsuario",
+    "fk_consulta_objeto|consulta|idObjeto|objeto|idObjeto",
+    "fk_consulta_filtro_consulta|consulta_filtro|idConsulta|consulta|idConsulta",
+    "fk_devolucao_atendente|devolucao|idAtendente|atendente|idUsuario",
+    "fk_confirmacao_objeto|confirmacao|idObjeto|objeto|idObjeto",
+    "fk_confirmacao_aluno|confirmacao|idAluno|aluno|idUsuario",
+    "fk_confirmacao_devolucao|confirmacao|idDevolucao|devolucao|idDevolucao"
+  ],
+  "primarias": {
+    "usuario": [
+      "idUsuario"
+    ],
+    "aluno": [
+      "idUsuario"
+    ],
+    "atendente": [
+      "idUsuario"
+    ],
+    "restituidor": [
+      "idRestituidor"
+    ],
+    "categoria": [
+      "idCategoria"
+    ],
+    "local": [
+      "idLocal"
+    ],
+    "locArmazenamento": [
+      "idLocalArmazenamento"
+    ],
+    "objeto": [
+      "idObjeto"
+    ],
+    "movimentacao": [
+      "idMovimentacao"
+    ],
+    "relatorio": [
+      "idRelatorio"
+    ],
+    "relatorio_movimentacao": [
+      "idRelatorio",
+      "idMovimentacao"
+    ],
+    "relatorio_filtro": [
+      "idFiltro"
+    ],
+    "consulta": [
+      "idConsulta"
+    ],
+    "consulta_filtro": [
+      "idFiltro"
+    ],
+    "devolucao": [
+      "idDevolucao"
+    ],
+    "confirmacao": [
+      "idConfirmacao"
+    ]
+  }
+}
