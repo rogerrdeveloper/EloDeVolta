@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8fafc"><title>Elo de Volta · Achados e perdidos</title>
+  <link rel="icon" href="/assets/elo.png"><link rel="stylesheet" href="/css/app.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#principal">Ir para o conteúdo</a>
+  <header><div class="top shell">
+    <a class="brand" href="#acervo"><img src="/assets/elo.png" alt=""><span>Elo de Volta<span class="brand-sub">Achados e perdidos</span></span></a>
+    <nav aria-label="Navegação principal"><a href="#acervo" data-tab="acervo">Acervo</a><a href="#historico" data-tab="historico">Histórico</a><a href="#relatorios" data-tab="relatorios">Relatórios</a></nav>
+    <button id="account" class="account">Entrar</button>
+  </div></header>
+  <main class="shell" id="principal">
+    <section class="hero" id="hero"><div class="hero-art" aria-hidden="true"></div><div class="hero-copy"><div class="kicker"><i></i> CENTRAL DO CAMPUS</div><h1>Achados e perdidos<span>.</span></h1>
+    <p>Encontre um objeto, acompanhe a identificação<br class="wide"> e registre a devolução no balcão.</p>
+    <button class="primary" id="new-object"><b aria-hidden="true">＋</b> Registrar objeto</button></div></section>
+    <section class="metrics" id="metrics" aria-label="Resumo do acervo"></section>
+    <section class="content" aria-live="polite">
+      <div class="section-head"><div><p class="kicker" id="eyebrow">CATÁLOGO</p><h2 id="title">Objetos registrados</h2></div><div id="side-action"></div></div>
+      <div id="controls"></div><div id="results"><p class="empty">Carregando acervo…</p></div><div id="pages" class="pages"></div>
+    </section>
+  </main>
+  <footer class="shell"><span>Elo de Volta</span><span>Central de achados e perdidos</span></footer>
+  <dialog id="modal"><div class="modal-head"><h2 id="modal-title"></h2><button id="close" class="close" aria-label="Fechar">×</button></div><div id="modal-body"></div></dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body></html>
